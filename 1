@@ -1,0 +1,14 @@
+---
+- name: my server
+  hosts: all
+  become: true
+  gather_facts: false
+  
+  tasks:
+   - name: my first server
+     ansible.builtin.user:
+       name: hema
+       password: "{{ hema_password | password_hash ('sha512') }}"
+       command: the first server
+       state: present
+...
