@@ -1,0 +1,19 @@
+---
+- name: My second playbook
+  hosts: all
+  become: true
+  gather_facts: false
+
+  vars:
+    hemalatha_password: "Redhat@123"
+
+  tasks:
+    - name: Create user
+      ansible.builtin.user:
+        name: hemalatha
+        password: "{{ hemalatha_password | password_hash('sha512') }}"
+        comment: "User created by Ansible"
+        shell: /bin/bash
+        create_home: true
+        state: present
+...
