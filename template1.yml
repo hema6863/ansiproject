@@ -1,6 +1,6 @@
 ---
 - name: Install HTTPD
-  hosts: localhost
+  hosts: all
   become: true
   tasks:
     - name: Install Apache

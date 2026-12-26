@@ -1,6 +1,6 @@
 ---
 - name: Configure HTTPD
-  hosts: localhost
+  hosts: all
   become: true
   tasks:
     - name: Create index page
