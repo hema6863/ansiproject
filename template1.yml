@@ -1,0 +1,9 @@
+---
+- name: Install HTTPD
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Install Apache
+      ansible.builtin.dnf:
+        name: httpd
+        state: present

@@ -1,0 +1,10 @@
+---
+- name: Start HTTPD
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Start and enable Apache
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true

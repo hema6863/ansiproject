@@ -1,0 +1,12 @@
+---
+- name: Configure HTTPD
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Create index page
+      ansible.builtin.copy:
+        content: "Welcome to Nanda's Apache Server!"
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
