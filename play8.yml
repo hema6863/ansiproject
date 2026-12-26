@@ -1,0 +1,16 @@
+---
+- name: my user
+  hosts: all
+  become: true
+  gather_facts: false
+ 
+  vars:
+      password: test@123
+  
+  tasks: 
+   - name: create a user
+     ansible.builtin.user:
+       name: user
+       password: "{{ password | password_hash ('sha512') }}"
+       state: present
+...

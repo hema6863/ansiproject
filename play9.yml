@@ -1,0 +1,11 @@
+---
+- name: my userfile
+  hosts: nandakishore
+  become: true
+  
+  tasks:
+   - name: user
+     ansible.builtin.file:
+       path: /home/ansible/file.txt
+       state: touch
+...

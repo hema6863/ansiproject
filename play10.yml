@@ -1,0 +1,11 @@
+---
+- name: myuser
+  hosts: localhost
+  become: true
+  
+  tasks: 
+   - name: myuser file
+     ansible.builtin.file:
+       path: /home/ansible/hema.txt
+       state: touch
+...

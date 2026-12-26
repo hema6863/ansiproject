@@ -1,0 +1,15 @@
+---
+- name: Create user using variables
+  hosts: all
+  become: true
+  gather_facts: false
+
+  vars:
+    username: hemalatha
+    state: present
+
+  tasks:
+    - name: Create Linux user
+      ansible.builtin.user:
+        name: "{{ username }}"
+        state: "{{ state }}"
