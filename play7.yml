@@ -1,0 +1,12 @@
+---
+- name: my group
+  hosts: all
+  become: true
+  gather_facts: false
+
+  tasks:
+   - name: create a group
+     ansible.builtin.group:
+       name: devops
+       state: present
+
