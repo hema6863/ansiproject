@@ -1,0 +1,11 @@
+---
+- name: create user
+  hosts: all
+  become: true
+  gather_facts: false
+  
+  tasks:
+   - name: my user
+     ansible.builtin.user:
+       name: user
+       state: present
