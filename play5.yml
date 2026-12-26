@@ -1,0 +1,14 @@
+---
+- name: myproject
+  hosts: all
+  become: true
+  gather_facts: false
+   
+  tasks:
+   - name: create user
+     ansible.builtin.user:
+        name: hema
+        state: present
+...
+        
+     
